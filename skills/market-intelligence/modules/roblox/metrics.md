@@ -12,6 +12,13 @@
 | `top_badge_past_day_awards` | Awards of the most-awarded badge in the last 24 h | Treating it as DAU. If that badge is a first-join badge it approximates *new* players per day; otherwise it is an activity proxy. Tag `[H]` unless documented. |
 | `server_sample_avg_fill` | Players / capacity on the sampled busiest servers | Generalising to all servers. |
 
+Visits per day, average CCU and session length are tied by an identity (visits per day ≈ average
+CCU × 1440 ÷ average session minutes). Third-party trackers that show all three may derive one from
+the others, so their agreement confirms nothing; it only lets you fill a missing one. Across 27
+round-based games on 2026-11-27 the visits-per-CCU ratio ranged 76–347 (median about 117), so do
+not assume one ratio for a genre. DAU is not visits: one player can start several sessions a day,
+and the sessions-per-user figure behind any DAU estimate is unknown for games you do not own.
+
 Heuristics such as "DAU ≈ k × average CCU" or "revenue ≈ x per CCU" circulate in the developer
 community. They vary widely by genre and audience; use them only as cited `[E]`/`[C]` inputs with
 a range, never as facts, and say where the number came from.

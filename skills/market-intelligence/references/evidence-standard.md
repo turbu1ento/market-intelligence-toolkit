@@ -25,6 +25,12 @@ Rules of thumb:
 - A single `[C]` post is an anecdote. Patterns need several independent posts; say the count.
 - A `[V]` metric about the platform does not make a conclusion about it `[V]`. "CCU fell 40%
   between two readings" is `[V]`; "the game is declining" is `[H]`.
+- Two numbers linked by a definition do not corroborate each other. If one can be computed from
+  the other (for example visits per day ≈ average concurrent users × 1440 ÷ session minutes, by
+  Little's law), their agreement is an identity, and a provider may even derive one from the other.
+  Count them as one line of evidence and say so; corroboration needs an independent measurement.
+- When quoting a range, give the actual spread across the sample (min–max and median), not the
+  comfortable middle band.
 
 ## 2. Source IDs
 
@@ -62,7 +68,8 @@ conclusion depends on.
 ## 6. What check_report.py enforces
 
 - `report.md` frontmatter has `title`, `module`, `research_date`, `data_as_of`, `language`, `status`.
-- Every `S<n>` cited in `report.md` exists in `sources.md`; every source row has a URL or a local file path and an accessed date.
+- Every `S<n>` cited in `report.md` exists in `sources.md`; every source row has a URL or a local file path (spaces allowed) and an accessed date.
+- Method and verification sections, including all their subsections, are exempt from tagging; source IDs there still count as cited.
 - In report sections other than headings, frontmatter, the sources list and code blocks, any line
   with a digit that is not just a date, ID or list number carries a tag. `[V]`, `[E]` and `[C]` also carry a source ID.
 - A `Limitations` section and a `Conflicts` section exist (they may say "none found").

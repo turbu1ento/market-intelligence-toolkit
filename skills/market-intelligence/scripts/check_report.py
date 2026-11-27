@@ -20,6 +20,11 @@ REQUIRED_FM = ["title", "module", "research_date", "data_as_of", "language", "st
 TAG = re.compile(r"\[(V|E|C|H|\?)\]")
 NEEDS_SRC = re.compile(r"\[(V|E|C)\]")
 SRC = re.compile(r"\bS(\d{1,4})\b")
+# A local file reference inside one table cell: at least one path separator and a data/document
+# extension. Spaces are allowed because note and report titles often contain them; matching per
+# cell keeps a sentence elsewhere in the row from being mistaken for a path.
+LOCAL_PATH = re.compile(r"(?:^|[\s(`])(?:[A-Za-z]:)?[^\s|`()][^|`()]*[/\\][^|`()]*\.(?:json|md|csv|ya?ml|txt|tsv)\b", re.I)
+EXEMPT_HEADING = re.compile(r"mi:method|\bmethod\b|yöntem|verification|claim safety|doğrulama", re.I)
 # Section markers (template) or localized heading aliases.
 SECTIONS = {
     "limitations": ["limitations", "sınırlılıklar", "sınırlamalar", "kısıtlar", "limitaciones", "einschränkungen"],
@@ -57,7 +62,7 @@ def source_table(path: Path) -> tuple[dict[str, dict], list[str]]:
             continue
         rows[cells[0]] = {"cells": cells}
         joined = " ".join(cells[1:])
-        if not (re.search(r"https?://", joined) or re.search(r"[\w-]+/[\w./-]+\.(json|md|csv|yaml)", joined)):
+        if not (re.search(r"https?://", joined) or any(LOCAL_PATH.search(c) for c in cells[1:])):
             errs.append(f"sources.md {cells[0]}: no URL or file path")
         if not re.search(r"\d{4}-\d{2}-\d{2}", joined):
             errs.append(f"sources.md {cells[0]}: no accessed date (YYYY-MM-DD)")
@@ -96,7 +101,8 @@ def check(folder: Path) -> tuple[list[str], list[str]]:
     errs += serrs
     cited = set()
     lines = text.splitlines()
-    in_code, in_method = False, False
+    in_code = False
+    exempt_level = 0  # heading level of the exempt section we are inside; 0 = none
     for i, line in enumerate(lines, 1):
         if i <= fm_lines:
             continue
@@ -105,11 +111,17 @@ def check(folder: Path) -> tuple[list[str], list[str]]:
             continue
         if in_code:
             continue
-        if line.lstrip().startswith("#"):
+        heading = re.match(r"^\s*(#{1,6})\s", line)
+        if heading:
             # Method and verification sections talk *about* claims (tools, paths, verdict tallies such as
-            # storm-verify's appended section); they are exempt from tagging. Source IDs there still count.
-            in_method = bool(re.search(r"mi:method|\bmethod\b|yöntem|verification|claim safety|doğrulama", line, re.I))
+            # storm-verify's appended section); they and all their subsections are exempt from tagging.
+            # Source IDs there still count as citations.
+            level = len(heading.group(1))
+            if exempt_level and level > exempt_level:
+                continue  # a subsection of an exempt section stays exempt
+            exempt_level = level if EXEMPT_HEADING.search(line) else 0
             continue
+        in_method = exempt_level > 0
         if line.strip().startswith("<!--") or re.fullmatch(r"\s*\|?[\s:|-]+\|?\s*", line):
             continue
         ids = {f"S{n}" for n in SRC.findall(line)}

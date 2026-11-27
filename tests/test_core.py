@@ -121,6 +121,27 @@ class Reports(unittest.TestCase):
         self.assertIn("no limitations section", out)
 
 
+class ReportEdgeCases(unittest.TestCase):
+    def setUp(self):
+        self.code, self.out = run(S / "check_report.py", FX / "study-edge")
+
+    def test_paths_with_spaces_are_sources(self):
+        self.assertNotIn("S1: no URL or file path", self.out)
+        self.assertNotIn("S2: no URL or file path", self.out)
+
+    def test_prose_is_not_a_path(self):
+        self.assertIn("S4: no URL or file path", self.out)
+
+    def test_verification_subsections_are_exempt(self):
+        self.assertNotIn("Price is 12 USD | CONFIRMED", self.out)
+        self.assertNotIn("Assert claim 1", self.out)
+        self.assertNotIn("Result: 2 claims", self.out)
+
+    def test_exemption_ends_at_next_section(self):
+        self.assertIn("Re-read 33 games next week", self.out)
+        self.assertEqual(self.code, 1)
+
+
 class Studies(unittest.TestCase):
     def test_new_index_prior(self):
         with tempfile.TemporaryDirectory() as d:
