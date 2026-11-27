@@ -1,0 +1,48 @@
+{
+  "schema": "mi-metrics/1",
+  "module": "test",
+  "collector": "t",
+  "collected_at": "2026-11-11T00:00:00Z",
+  "entities": [
+    {
+      "id": "1",
+      "name": "Alpha",
+      "url": "https://example.com/1",
+      "metrics": {
+        "visits": 1100000,
+        "ccu": 40
+      },
+      "details": {},
+      "sources": {
+        "visits": {
+          "url": "https://example.com/api",
+          "fetched_at": "2026-11-01T00:00:00Z"
+        },
+        "ccu": {
+          "url": "https://example.com/api",
+          "fetched_at": "2026-11-01T00:00:00Z"
+        }
+      }
+    },
+    {
+      "id": "2",
+      "name": "Beta",
+      "url": "https://example.com/2",
+      "metrics": {
+        "visits": 10
+      },
+      "details": {},
+      "sources": {
+        "visits": {
+          "url": "https://example.com/api",
+          "fetched_at": "2026-11-01T00:00:00Z"
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "metric_kinds": {
+    "visits": "counter",
+    "ccu": "level"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "scenarios": {
+    "Muhafazakar": {
+      "values": {
+        "visitors_month": 2000,
+        "signup_rate": 0.03,
+        "signup_to_paid": 0.2,
+        "arpa_month": 20,
+        "monthly_churn": 0.05
+      },
+      "basis": {
+        "visitors_month": "test fixture",
+        "signup_rate": "test fixture",
+        "signup_to_paid": "test fixture",
+        "arpa_month": "test fixture",
+        "monthly_churn": "test fixture"
+      }
+    }
+  }
+}

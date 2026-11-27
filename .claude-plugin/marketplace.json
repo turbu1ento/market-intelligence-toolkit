@@ -1,0 +1,11 @@
+{
+  "name": "market-intelligence-toolkit",
+  "owner": {"name": "Market Intelligence Toolkit contributors"},
+  "plugins": [
+    {
+      "name": "market-intelligence",
+      "source": "./",
+      "description": "Evidence-first, domain-agnostic market research with pluggable industry modules."
+    }
+  ]
+}

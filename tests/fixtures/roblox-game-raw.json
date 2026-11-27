@@ -1,0 +1,68 @@
+{
+  "universe_id": 1,
+  "root_place_id": 2,
+  "name": "Test Tag",
+  "game_url": "https://www.roblox.com/games/2",
+  "creator": "c",
+  "creator_type": "User",
+  "creator_verified": false,
+  "genre_l1": "Party & Casual",
+  "genre_l2": "Childhood Game",
+  "created": "2026-01-01T00:00:00.000Z",
+  "updated": "2026-11-18T10:00:00.000Z",
+  "playing": 500,
+  "visits": 1000,
+  "favorites": 20,
+  "max_players": 12,
+  "price": null,
+  "private_servers_allowed": true,
+  "up_votes": 8,
+  "down_votes": 2,
+  "like_ratio": 0.8,
+  "favorites_per_1k_visits": 20.0,
+  "game_passes": [
+    {
+      "id": 9,
+      "name": "VIP",
+      "price": 99,
+      "for_sale": true
+    }
+  ],
+  "game_pass_summary": {
+    "total": 1,
+    "for_sale": 1,
+    "min_price": 99,
+    "max_price": 99,
+    "median_price": 99
+  },
+  "badges": {
+    "fetched": 1,
+    "top": [
+      {
+        "id": 5,
+        "name": "Welcome",
+        "awarded": 100,
+        "past_day": 7,
+        "win_rate_pct": 0.5
+      }
+    ]
+  },
+  "sources": {
+    "core": {
+      "url": "https://example.com/api",
+      "fetched_at": "2026-11-01T00:00:00Z"
+    },
+    "votes": {
+      "url": "https://example.com/api",
+      "fetched_at": "2026-11-01T00:00:00Z"
+    },
+    "game_passes": {
+      "url": "https://example.com/api",
+      "fetched_at": "2026-11-01T00:00:00Z"
+    },
+    "badges": {
+      "url": "https://example.com/api",
+      "fetched_at": "2026-11-01T00:00:00Z"
+    }
+  }
+}

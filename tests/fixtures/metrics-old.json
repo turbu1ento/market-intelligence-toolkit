@@ -1,0 +1,33 @@
+{
+  "schema": "mi-metrics/1",
+  "module": "test",
+  "collector": "t",
+  "collected_at": "2026-11-01T00:00:00Z",
+  "entities": [
+    {
+      "id": "1",
+      "name": "Alpha",
+      "url": "https://example.com/1",
+      "metrics": {
+        "visits": 1000000,
+        "ccu": 50
+      },
+      "details": {},
+      "sources": {
+        "visits": {
+          "url": "https://example.com/api",
+          "fetched_at": "2026-11-01T00:00:00Z"
+        },
+        "ccu": {
+          "url": "https://example.com/api",
+          "fetched_at": "2026-11-01T00:00:00Z"
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "metric_kinds": {
+    "visits": "counter",
+    "ccu": "level"
+  }
+}

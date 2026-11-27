@@ -1,0 +1,22 @@
+{
+  "options": {
+    "Idea A": {
+      "demand": 4,
+      "competition_gap": 3,
+      "virality": 4,
+      "replayability": 3,
+      "monetization": 3,
+      "feasibility": 4,
+      "risk": 3
+    },
+    "Idea B": {
+      "demand": 3,
+      "competition_gap": 4,
+      "virality": 3,
+      "replayability": 4,
+      "monetization": 3,
+      "feasibility": 3,
+      "risk": 4
+    }
+  }
+}

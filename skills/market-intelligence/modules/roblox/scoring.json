@@ -1,0 +1,11 @@
+{
+  "criteria": [
+    {"id": "demand", "label": "Demand (players)", "weight": 0.18, "guide": "1 = few experiences with real CCU in the niche; 5 = several with sustained CCU and growth"},
+    {"id": "competition_gap", "label": "Competition gap", "weight": 0.18, "guide": "1 = many polished leaders that look alike; 5 = demand with weak or stale leaders"},
+    {"id": "virality", "label": "Virality / clip moments", "weight": 0.12, "guide": "1 = nothing worth recording; 5 = frequent funny or tense moments players share"},
+    {"id": "replayability", "label": "Replayability", "weight": 0.12, "guide": "1 = same after 10 rounds; 5 = still varied after 100 without new content"},
+    {"id": "monetization", "label": "Monetization", "weight": 0.12, "guide": "1 = no fair way to sell; 5 = proven cosmetic/pass demand in the genre"},
+    {"id": "feasibility", "label": "Feasibility for profile", "weight": 0.18, "guide": "1 = beyond the team; 5 = MVP in weeks"},
+    {"id": "risk", "label": "Risk (inverted)", "weight": 0.10, "guide": "1 = severe platform/balance/copy risks; 5 = few manageable risks"}
+  ]
+}

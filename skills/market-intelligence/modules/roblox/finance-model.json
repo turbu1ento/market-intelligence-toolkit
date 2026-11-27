@@ -1,0 +1,38 @@
+{
+  "model": "roblox-robux-devex",
+  "currency": "USD / Robux",
+  "period": "per 30-day month",
+  "constants": {
+    "creator_share": {
+      "value": 0.7,
+      "label": "Creator share of pass and developer product sales",
+      "basis": "Widely reported 70%; not stated on the official passes/developer-products pages checked 2026-11-27. Confirm before relying on it.",
+      "verified_on": "unverified"
+    },
+    "devex_usd_per_robux": {
+      "value": 0.0038,
+      "label": "DevEx standard rate",
+      "source": "https://create.roblox.com/docs/production/monetization/developer-exchange",
+      "verified_on": "2026-11-27"
+    }
+  },
+  "drivers": ["avg_ccu", "dau_per_avg_ccu", "mau_per_dau", "monthly_payer_rate", "robux_per_payer_month", "other_creator_robux_month"],
+  "driver_kinds": {"monthly_payer_rate": "rate"},
+  "driver_labels": {
+    "avg_ccu": "Average CCU (24h average, not peak)",
+    "dau_per_avg_ccu": "DAU per average CCU",
+    "mau_per_dau": "MAU per DAU",
+    "monthly_payer_rate": "Monthly payer rate (share of MAU)",
+    "robux_per_payer_month": "Robux spent per payer per month",
+    "other_creator_robux_month": "Other creator Robux per month (e.g. private-server Plus earnings), 0 if unknown"
+  },
+  "outputs": [
+    {"id": "dau", "label": "DAU", "formula": "avg_ccu * dau_per_avg_ccu"},
+    {"id": "mau", "label": "MAU", "formula": "dau * mau_per_dau"},
+    {"id": "payers", "label": "Paying users / month", "formula": "mau * monthly_payer_rate"},
+    {"id": "gross_robux", "label": "Gross Robux spent", "formula": "payers * robux_per_payer_month"},
+    {"id": "platform_fee_robux", "label": "Platform share of sales (Robux)", "formula": "gross_robux * (1 - creator_share)"},
+    {"id": "creator_robux", "label": "Creator Robux", "formula": "gross_robux * creator_share + other_creator_robux_month"},
+    {"id": "devex_usd", "label": "DevEx cash, pre-tax (USD)", "formula": "creator_robux * devex_usd_per_robux", "kind": "money"}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "model": "subscription-saas-funnel",
+  "currency": "USD",
+  "period": "per month at steady state",
+  "constants": {
+    "payment_fee_rate": {
+      "value": 0.03,
+      "label": "Payment processing fee as share of revenue (placeholder)",
+      "basis": "Placeholder; replace with the chosen provider's published fee for the target country and cite it",
+      "verified_on": "unverified"
+    }
+  },
+  "drivers": ["visitors_month", "signup_rate", "signup_to_paid", "arpa_month", "monthly_churn"],
+  "driver_kinds": {"signup_rate": "rate", "signup_to_paid": "rate", "monthly_churn": "rate"},
+  "driver_labels": {
+    "visitors_month": "Website visitors per month",
+    "signup_rate": "Visitor to signup/trial rate",
+    "signup_to_paid": "Signup to paid rate",
+    "arpa_month": "Average revenue per account per month (USD)",
+    "monthly_churn": "Monthly customer churn"
+  },
+  "outputs": [
+    {"id": "new_customers", "label": "New paying customers / month", "formula": "visitors_month * signup_rate * signup_to_paid"},
+    {"id": "steady_customers", "label": "Steady-state customers (new / churn)", "formula": "new_customers / max(monthly_churn, 0.001)"},
+    {"id": "mrr", "label": "MRR at steady state", "formula": "steady_customers * arpa_month", "kind": "money"},
+    {"id": "net_mrr", "label": "MRR after payment fees", "formula": "mrr * (1 - payment_fee_rate)", "kind": "money"}
+  ]
+}

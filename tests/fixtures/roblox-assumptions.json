@@ -1,0 +1,40 @@
+{
+  "scenarios": {
+    "A": {
+      "values": {
+        "avg_ccu": 100,
+        "dau_per_avg_ccu": 10,
+        "mau_per_dau": 3,
+        "monthly_payer_rate": 0.05,
+        "robux_per_payer_month": 200,
+        "other_creator_robux_month": 0
+      },
+      "basis": {
+        "avg_ccu": "test fixture",
+        "dau_per_avg_ccu": "test fixture",
+        "mau_per_dau": "test fixture",
+        "monthly_payer_rate": "test fixture",
+        "robux_per_payer_month": "test fixture",
+        "other_creator_robux_month": "test fixture"
+      }
+    },
+    "B": {
+      "values": {
+        "avg_ccu": 1000,
+        "dau_per_avg_ccu": 10,
+        "mau_per_dau": 3,
+        "monthly_payer_rate": 0.05,
+        "robux_per_payer_month": 200,
+        "other_creator_robux_month": 0
+      },
+      "basis": {
+        "avg_ccu": "test fixture",
+        "dau_per_avg_ccu": "test fixture",
+        "mau_per_dau": "test fixture",
+        "monthly_payer_rate": "test fixture",
+        "robux_per_payer_month": "test fixture",
+        "other_creator_robux_month": "test fixture"
+      }
+    }
+  }
+}

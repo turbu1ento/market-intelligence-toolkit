@@ -1,0 +1,7 @@
+{
+  "name": "market-intelligence",
+  "description": "Evidence-first, domain-agnostic market research with pluggable industry modules (Roblox and SaaS examples included).",
+  "version": "0.1.0",
+  "license": "MIT",
+  "keywords": ["market-research", "competitor-analysis", "opportunity-scoring", "roblox", "saas"]
+}
